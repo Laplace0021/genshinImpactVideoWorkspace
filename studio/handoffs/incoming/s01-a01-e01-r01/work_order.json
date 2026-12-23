@@ -1,0 +1,75 @@
+{
+  "handoff_id": "s01-a01-e01-editorial-r01",
+  "episode_id": "s01-a01-e01",
+  "intent": "read_only_intake_then_draft",
+  "masterplan_ref": "studio/engine/MASTERPLAN.md",
+  "status": "draft_not_approved",
+  "start_part": "p01",
+  "active_local_primary": "studio-engine-director",
+  "required_private_lore": [
+    "references/canon-rules.md",
+    "references/lore-sources/Genshinstorysource.zip"
+  ],
+  "protected_parts": [
+    "p00"
+  ],
+  "ordered_parts": [
+    {
+      "id": "p00",
+      "action": "import_existing_owner_approved_export_only"
+    },
+    {
+      "id": "p01",
+      "action": "reconcile_approved_local_inputs_and_review_draft"
+    },
+    {
+      "id": "p02",
+      "action": "reconcile_approved_local_inputs_and_review_draft"
+    },
+    {
+      "id": "p03",
+      "action": "reconcile_approved_local_inputs_and_review_draft"
+    },
+    {
+      "id": "p04",
+      "action": "reconcile_approved_local_inputs_and_review_draft"
+    },
+    {
+      "id": "p05",
+      "action": "reconcile_approved_local_inputs_and_review_draft"
+    },
+    {
+      "id": "p06",
+      "action": "reconcile_approved_local_inputs_and_review_draft"
+    },
+    {
+      "id": "p07",
+      "action": "reconcile_approved_local_inputs_and_review_draft"
+    },
+    {
+      "id": "p08",
+      "action": "reconcile_approved_local_inputs_and_review_draft"
+    },
+    {
+      "id": "p09",
+      "action": "reconcile_approved_local_inputs_and_review_draft"
+    }
+  ],
+  "required_review_files": [
+    "START_HERE.md",
+    "EPISODE_BIBLE.md",
+    "NARRATION_DRAFT.md",
+    "SOURCE_REGISTER.md",
+    "CLAIM_LEDGER.csv"
+  ],
+  "first_deliverable": "local p01 research, manifest/source blockers, protected p00 hash checks and owner decision request",
+  "allow_unapproved_render": false,
+  "allow_source_overwrite": false,
+  "allow_auto_publish": false,
+  "allow_automatic_git_push": false,
+  "max_concurrent_ai_subagents": 2,
+  "publish_strategy": {
+    "youtube": "one reviewed complete episode weekly target; date/time not fixed",
+    "tiktok_instagram": "chapter-based after verified YouTube release"
+  }
+}
