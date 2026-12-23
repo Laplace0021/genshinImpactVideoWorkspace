@@ -1,0 +1,57 @@
+episode_id,season,arc,episode,working_title,research_focus,editorial_prerequisites,seed_for,status,canon_audit
+s01-a01-e01,1,1,1,The Tragedy of Tsurumi Island,"Ruu, Thunderbird, island history",,Seirai; island mysteries,planning,not audited
+s01-a01-e02,1,1,2,The Kingdom Beneath the Sea,Enkanomiya / Byakuyakoku,,Orobashi; ancient records,planning,not audited
+s01-a01-e03,1,1,3,The Forgotten History of Seirai,"Seirai, island stories",s01-a01-e01,Thunderbird revisit,planning,not audited
+s01-a01-e04,1,1,4,The Forgotten People of Watatsumi,Watatsumi and Orobashi,s01-a01-e02,Serpent god,planning,not audited
+s01-a02-e01,1,2,1,The Kingdom Buried Beneath the Snow,Dragonspine / Sal Vindagnyr,,Nails; Durin,planning,not audited
+s01-a02-e02,1,2,2,The Lost World Beneath Liyue,Chasm / underground mines,,ancient ruins; Cataclysm,planning,not audited
+s01-a02-e03,1,2,3,The Forgotten Ruins of Fontaine,Petrichor and Institute,,Remuria,planning,not audited
+s01-a02-e04,1,2,4,The City That Fell Beneath the Sea,Remuria,s01-a02-e03,Remus; Scylla; Fontaine,planning,not audited
+s01-a02-e05,1,2,5,The Ancient Mountain of Natlan,Ancient Sacred Mountain,,Night Kingdom,planning,not audited
+s01-a02-e06,1,2,6,The City Above the Abyss,Ochkanatlan,,Dragon history,planning,not audited
+s01-a03-e01,1,3,1,The Ruins of the Ancient Desert,Gurabad,,Deshret and Jinni,planning,not audited
+s01-a03-e02,1,3,2,The Eternal Oasis,Eternal Oasis,,Goddess of Flowers,planning,not audited
+s01-a03-e03,1,3,3,The Kingdom of the Scarlet King,Deshret civilization,s01-a03-e01,forbidden knowledge,planning,not audited
+s01-a03-e04,1,3,4,The Forest That Remembers,Old Vanarana / Aranara,,Irminsul,planning,not audited
+s02-a01-e01,2,1,1,The God of Dust,Guizhong,,Guili Assembly,planning,not audited
+s02-a01-e02,2,1,2,The God of Salt,Havria,,Archon War,planning,not audited
+s02-a01-e03,2,1,3,The Lost Yakshas,Bosacius and Yakshas,s01-a02-e02,Morax,planning,not audited
+s02-a01-e04,2,1,4,Rostam and Arundolyn,Mondstadt knights,,Knights and Aristocracy,planning,not audited
+s02-a01-e05,2,1,5,The Fall of Old Mondstadt,"Decarabian, Barbatos",,Archon War,planning,not audited
+s02-a01-e06,2,1,6,The Guili Assembly,Guili Plains and rulers,s02-a01-e01,Liyue foundation,planning,not audited
+s02-a01-e07,2,1,7,The Knights and the Aristocracy,Mondstadt's institutions,s02-a01-e04,weapons and artifact stories,planning,not audited
+s02-a02-e01,2,2,1,Orobashi,Serpent god,s01-a01-e02;s01-a01-e04,Watatsumi,planning,not audited
+s02-a02-e02,2,2,2,The Last Song of the Thunderbird,Kanna Kapatcir,s01-a01-e01;s01-a01-e03,Tsurumi and Seirai,planning,not audited
+s02-a02-e03,2,2,3,The Goddess of Flowers,Nabu Malikata,s01-a03-e02,ancient desert,planning,not audited
+s02-a02-e04,2,2,4,The Greater Lord's Forgotten Name,Rukkhadevata,s01-a03-e04,Irminsul,planning,not audited
+s02-a02-e05,2,2,5,The King of Remuria,Remus,s01-a02-e04,Remuria revisit,planning,not audited
+s02-a02-e06,2,2,6,Egeria,Hydro history,s01-a02-e04,Fontaine's origins,planning,not audited
+s02-a02-e07,2,2,7,Focalors and Furina,Hydro authority,s02-a02-e06,Fontaine prophecy,planning,not audited
+s02-a02-e08,2,2,8,Elynas,Elynas and Melusines,,artificial life,planning,not audited
+s02-a02-e09,2,2,9,The Six Tribes,Natlan tribes,s01-a02-e05,Night Kingdom; Ancient Names,planning,not audited
+s02-a02-e10,2,2,10,King Deshret,"Deshret, related figures",s01-a03-e03,forbidden knowledge,planning,not audited
+s03-a01-e01,3,1,1,The Kingdom Without a God,Khaenri'ah,s01-a02-e02,Cataclysm,planning,not audited
+s03-a01-e02,3,1,2,The Cataclysm,Khaenri'ah and regional impacts,s03-a01-e01,survivors and factions,planning,not audited
+s03-a01-e03,3,1,3,Dainsleif,Dainsleif,s03-a01-e02,sibling; Abyss,planning,not audited
+s03-a01-e04,3,1,4,Durin,Durin,s01-a02-e01,Gold,planning,not audited
+s03-a01-e05,3,1,5,Gold,Rhinedottir,s03-a01-e04;s02-a02-e08,artificial life; witches,planning,not audited
+s03-a01-e06,3,1,6,The Five Sinners,Khaenri'ah,s03-a01-e01;s03-a01-e02,Abyss and uncertainty,planning,not audited
+s03-a01-e07,3,1,7,The Abyss Order,Abyss Order,s03-a01-e03,sibling; Loom of Fate,planning,not audited
+s03-a02-e01,3,2,1,The Fatui,"Tsaritsa, Harbingers",,Gnoses; factions,planning,not audited
+s03-a02-e02,3,2,2,The House of the Hearth,Arlecchino,s03-a02-e01,Crimson Moon,planning,not audited
+s03-a02-e03,3,2,3,The Witch Circle,Hexenzirkel,s03-a01-e05,world travel; ancient lore,planning,not audited
+s03-a02-e04,3,2,4,The Lost History of the Archons,The Seven and predecessors,s02-a01-e05;s03-a01-e02,divine authority,planning,not audited
+s04-a01-e01,4,1,1,The World Before the Seven,Ancient civilization records,s01-a01-e02,Primordial One,planning,not audited
+s04-a01-e02,4,1,2,The Dragon Sovereigns,dragons and elemental history,s01-a02-e06,authority,planning,not audited
+s04-a01-e03,4,1,3,The Heavenly Nails,ruins and evidence,s01-a02-e01;s01-a02-e02,ancient conflicts,planning,not audited
+s04-a01-e04,4,1,4,The Primordial One,ancient accounts,s04-a01-e01;s04-a01-e02,Shades,planning,not audited
+s04-a01-e05,4,1,5,The Four Shades,ancient authorities,s04-a01-e04,"time, death and unknowns",planning,not audited
+s04-a01-e06,4,1,6,The Three Moons,lunar histories,s04-a01-e01,Seelies; Nod-Krai,planning,not audited
+s04-a01-e07,4,1,7,The Seelies,species and accounts,s04-a01-e06,lunar history,planning,not audited
+s04-a01-e08,4,1,8,Istaroth,time-related sources,s01-a01-e02;s04-a01-e05,time,planning,not audited
+s04-a02-e01,4,2,1,Nod-Krai and the Northern Frontier,local factions and lunar histories,s04-a01-e06,northern story,planning,not audited
+s04-a02-e02,4,2,2,The Crimson Moon,Arlecchino / relevant historical records,s03-a02-e02;s04-a02-e01,authority of Death,planning,not audited
+s04-a02-e03,4,2,3,Irminsul and Forbidden Knowledge,memory and corruption,s02-a02-e04;s02-a02-e10,historical records,planning,not audited
+s04-a02-e04,4,2,4,The Descenders,world travel and identities,s04-a01-e04,Gnoses and boundaries,planning,not audited
+s04-a02-e05,4,2,5,The Heavenly Principles,ancient order,s04-a01-e04;s04-a01-e05,cosmology,planning,not audited
+s04-a02-e06,4,2,6,The World of Teyvat,evidence and unresolved mysteries,s04-a02-e04;s04-a02-e05,open-ended synthesis,planning,not audited

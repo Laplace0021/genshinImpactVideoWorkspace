@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "id": "s01-a01-e01",
+  "season": 1,
+  "arc": 1,
+  "episode": 1,
+  "season_title": "Forgotten Stories of Teyvat",
+  "arc_title": "The Lost Islands",
+  "title": "The Tragedy of Tsurumi Island",
+  "alternate_title": "The Tragedy of Ruu and the Thunderbird",
+  "canon_cutoff": "7.1",
+  "episode_dir": null,
+  "state": "planning",
+  "chapters": [
+    {
+      "id": "p00",
+      "title": "Prologue — The Island That Time Forgot",
+      "narration_wav": null,
+      "script": null,
+      "status": "unverified"
+    },
+    {
+      "id": "p01",
+      "title": "Chapter I — The People Beneath the Fog",
+      "narration_wav": null,
+      "script": null,
+      "status": "unverified"
+    },
+    {
+      "id": "p02",
+      "title": "Chapter II — A Child and a Thunderbird",
+      "narration_wav": null,
+      "script": null,
+      "status": "unverified"
+    },
+    {
+      "id": "p03",
+      "title": "Chapter III — The Offering",
+      "narration_wav": null,
+      "script": null,
+      "status": "unverified"
+    },
+    {
+      "id": "p04",
+      "title": "Chapter IV — The Island That Repeated Its Past",
+      "narration_wav": null,
+      "script": null,
+      "status": "unverified"
+    },
+    {
+      "id": "p05",
+      "title": "Chapter V — The Truth Beneath the Fog",
+      "narration_wav": null,
+      "script": null,
+      "status": "unverified"
+    },
+    {
+      "id": "p06",
+      "title": "Chapter VI — The Thunderbird’s Memory",
+      "narration_wav": null,
+      "script": null,
+      "status": "unverified"
+    },
+    {
+      "id": "p07",
+      "title": "Chapter VII — The Last Journey",
+      "narration_wav": null,
+      "script": null,
+      "status": "unverified"
+    },
+    {
+      "id": "p08",
+      "title": "Chapter VIII — The Song That Remained",
+      "narration_wav": null,
+      "script": null,
+      "status": "unverified"
+    },
+    {
+      "id": "p09",
+      "title": "Epilogue — When the Fog Finally Lifts",
+      "narration_wav": null,
+      "script": null,
+      "status": "unverified"
+    }
+  ],
+  "artifacts": {
+    "claim_ledger": null,
+    "production_script": null,
+    "asset_manifest": null,
+    "preview": null,
+    "final_youtube": null,
+    "qc_report": null,
+    "vertical_manifest": null
+  },
+  "gates": {
+    "research": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "script": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "assets": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "preview": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "render": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "qc": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "publish_youtube": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "publish_social": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    }
+  },
+  "youtube": {
+    "publication_url": null,
+    "published_at": null,
+    "verification_reference": null
+  },
+  "notes": "Titles are inherited editorial placeholders, not source-verified. Bind to existing local workspace; no audio, script, render or approval assumed."
+}

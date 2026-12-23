@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "id": "s00-a00-e00",
+  "season": 0,
+  "arc": 0,
+  "episode": 0,
+  "season_title": "",
+  "arc_title": "",
+  "title": "",
+  "alternate_title": "",
+  "canon_cutoff": "7.1",
+  "episode_dir": null,
+  "state": "planning",
+  "chapters": [],
+  "artifacts": {
+    "claim_ledger": null,
+    "production_script": null,
+    "asset_manifest": null,
+    "preview": null,
+    "final_youtube": null,
+    "qc_report": null,
+    "vertical_manifest": null
+  },
+  "gates": {
+    "research": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "script": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "assets": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "preview": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "render": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "qc": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "publish_youtube": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    },
+    "publish_social": {
+      "status": "pending",
+      "owner_reference": null,
+      "revision": null,
+      "artifact_reference": null,
+      "recorded_at": null
+    }
+  },
+  "youtube": {
+    "publication_url": null,
+    "published_at": null,
+    "verification_reference": null
+  },
+  "notes": "Fill actual episode ID, chapter order and workspace-relative paths. Use no invented status."
+}

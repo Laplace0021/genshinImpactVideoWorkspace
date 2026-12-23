@@ -1,0 +1,77 @@
+{
+  "project_name": "Genshin Story Studio",
+  "owner": "Laplace",
+  "canon_cutoff": "7.1",
+  "language": "en",
+  "timezone": "Asia/Jakarta",
+  "hierarchy": [
+    "season",
+    "arc",
+    "episode",
+    "chapter"
+  ],
+  "storytelling": {
+    "immersive_target": 0.7,
+    "documentary_target": 0.3,
+    "invent_canon": false
+  },
+  "publishing": {
+    "youtube": {
+      "target_episodes_per_week": 1,
+      "release_day_proposed": "Saturday",
+      "time": null
+    },
+    "tiktok": {
+      "strategy": "chapter-based vertical adaptations after verified YouTube release"
+    },
+    "instagram": {
+      "strategy": "reuse clean vertical master as Reels after verified YouTube release"
+    },
+    "paid_ads": false,
+    "approval_required": true
+  },
+  "production": {
+    "narration_engine": "Qwen3-TTS",
+    "voice_profile": "Narrator V3 (existing approved profile; exact prompt not included)",
+    "regenerate_narration": false,
+    "youtube": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30
+    },
+    "vertical": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30
+    },
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "existing_pipeline": "Inspect existing _work/scripts/render_video.py and use only verified CLI flags.",
+    "max_parallel_ai_subagents": 2,
+    "render_workers": "benchmark before choosing; do not assume CPU/RAM capacity"
+  },
+  "calendar": {
+    "historical_production_sessions": [
+      "Wednesday 19:00–21:00 WIB",
+      "Sunday 19:00–21:00 WIB"
+    ],
+    "backup_day": "Friday",
+    "status": "Original chapter-based schedule predates weekly full episodes; confirm changes before editing calendar."
+  },
+  "approval_gates": [
+    "research",
+    "script",
+    "assets",
+    "preview",
+    "render",
+    "qc",
+    "publish_youtube",
+    "publish_social"
+  ],
+  "source_requirements": {
+    "canon_rules": "references/canon-rules.md",
+    "lore_archive": "references/lore-sources/",
+    "inventory": "studio/knowledge/source_inventory.csv"
+  },
+  "source_state_file": "studio/config/sources.json"
+}

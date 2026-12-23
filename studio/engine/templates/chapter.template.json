@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "kind": "chapter",
+  "episode_id": "s01-a01-e01",
+  "chapter_id": "p01",
+  "title": "The People Beneath the Fog — replace with approved title",
+  "revision": 1,
+  "canon_cutoff": "7.1",
+  "editorial_review": {
+    "script_reference": "",
+    "timeline_reference": "",
+    "asset_reference": ""
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "preset": "fast",
+    "crf": 18
+  },
+  "duration_frames": 900,
+  "tail_frames": 60,
+  "assets": {
+    "voice": {
+      "kind": "audio",
+      "path": "REPLACE/approved_chapter_narration.wav",
+      "source": "REPLACE actual approved narration record",
+      "rights_status": "review_needed"
+    },
+    "plate01": {
+      "kind": "image",
+      "path": "REPLACE/approved_plate.png",
+      "source": "REPLACE exact source and rights",
+      "rights_status": "review_needed",
+      "reconstruction": false
+    }
+  },
+  "narration": {
+    "asset_id": "voice",
+    "start_frame": 0,
+    "gain_db": 0
+  },
+  "scenes": [
+    {
+      "id": "scene01",
+      "kind": "image",
+      "asset_id": "plate01",
+      "start_frame": 0,
+      "end_frame": 840,
+      "motion": {
+        "zoom_start": 1.01,
+        "zoom_end": 1.08,
+        "x_start": 0.5,
+        "x_end": 0.5,
+        "y_start": 0.5,
+        "y_end": 0.46
+      },
+      "grade": {
+        "brightness": 0,
+        "contrast": 1,
+        "saturation": 0.9
+      },
+      "claim_ids": []
+    },
+    {
+      "id": "scene02",
+      "kind": "card",
+      "text": "REPLACE with approved next chapter or ending text",
+      "start_frame": 840,
+      "end_frame": 900,
+      "background": "#10151e",
+      "claim_ids": []
+    }
+  ],
+  "audio_tracks": [],
+  "captions": [],
+  "burn_captions": false,
+  "template_note": "Illustrative 28 s voice + 2 s tail. Replace frame counts from actual audio and every scene/caption with approved timeline; no pretend source or approvals."
+}

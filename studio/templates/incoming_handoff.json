@@ -1,0 +1,12 @@
+{
+  "direction": "chatgpt_to_opencode",
+  "episode_id": "s01-a01-e01",
+  "base_revision": 1,
+  "requested_work": "",
+  "input_paths": [],
+  "source_claim_ids": [],
+  "proposed_changes": [],
+  "blocked_by": [],
+  "approval_required": [],
+  "note": "Draft only. Review source status, revision, scope and approvals before applying."
+}

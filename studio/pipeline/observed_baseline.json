@@ -1,0 +1,1173 @@
+{
+  "schema_version": 1,
+  "source_archive": "scripts.zip",
+  "source_archive_sha256": "827a208c3fc6166c6315a9f859f5ea294bb818d2cebd8c74ca2d7b4fdb20f74a",
+  "static_audit_only": true,
+  "expected_scripts_dir": "_work/scripts",
+  "scripts": [
+    {
+      "name": "analyze_audio.py",
+      "sha256": "5cfc0dc3bd3b581559edb59ea77dc43d56cea75e52b89135b2110654222c33a5",
+      "size_bytes": 2883,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "json",
+        "numpy",
+        "os",
+        "subprocess",
+        "sys",
+        "wave"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "bench_render.py",
+      "sha256": "3b5b35757c5ab7bb00f488299ce7c9af8b5e10bc06d8d6ca4100b9ff3fedd080",
+      "size_bytes": 738,
+      "category": "benchmark",
+      "role": "visual-director",
+      "risk": "CPU/RAM-intensive",
+      "notes": "Render several in-memory samples; use one small approved test first.",
+      "imports": [
+        "cv2",
+        "os",
+        "render_video",
+        "sys",
+        "time"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "build_audio.py",
+      "sha256": "caf1bd62818ba826cad31d190fa0f1d493d79b111a9c0b5f8e506cae8388022e",
+      "size_bytes": 12125,
+      "category": "legacy prototype",
+      "role": "audio-director / visual-director / qc-reviewer",
+      "risk": "legacy compatibility unverified",
+      "notes": "Older excerpt/prototype; some import active timeline.py now set to prologue. Never use for Chapter I without reconciliation and explicit revision.",
+      "imports": [
+        "json",
+        "numpy",
+        "os",
+        "re",
+        "struct",
+        "subprocess",
+        "sys",
+        "timeline",
+        "wave"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "build_audio_full.py",
+      "sha256": "d8701264e9019c3a02a62190608fd4e3be7fb111aae04872d6fffb642aa8dbc1",
+      "size_bytes": 30119,
+      "category": "active prologue",
+      "role": "audio-director / qc-reviewer",
+      "risk": "fixed output paths; review and back up",
+      "notes": "Full prologue only; scripts may write reports or mastered assets at fixed paths. Do not treat as full episode.",
+      "imports": [
+        "hashlib",
+        "json",
+        "numpy",
+        "os",
+        "re",
+        "struct",
+        "subprocess",
+        "sys",
+        "timeline",
+        "wave"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "build_subtitles.py",
+      "sha256": "74ad2df740bba57fe7ce3e1e2a0a87436b505323ff382622fd1ea8bd699fc7c9",
+      "size_bytes": 1399,
+      "category": "legacy prototype",
+      "role": "audio-director / visual-director / qc-reviewer",
+      "risk": "legacy compatibility unverified",
+      "notes": "Older excerpt/prototype; some import active timeline.py now set to prologue. Never use for Chapter I without reconciliation and explicit revision.",
+      "imports": [
+        "os",
+        "sys",
+        "timeline"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "build_subtitles_full.py",
+      "sha256": "ce1fa2598d654498e1d9e87d2da7972ffc65fd30b91c154e7d7835f5d6d28f65",
+      "size_bytes": 1919,
+      "category": "active prologue",
+      "role": "audio-director / qc-reviewer",
+      "risk": "fixed output paths; review and back up",
+      "notes": "Full prologue only; scripts may write reports or mastered assets at fixed paths. Do not treat as full episode.",
+      "imports": [
+        "json",
+        "os",
+        "sys",
+        "timeline"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "check_file_growth.py",
+      "sha256": "731d622382790f3e681ab1937dd30a81bf8fc9ed0189ab0fc30351e29ad8ca98",
+      "size_bytes": 556,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "os",
+        "sys",
+        "time"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "check_fonts.py",
+      "sha256": "a66b55014c6c126b15b92db6c886b222ce063a0fce47bdea7eaeb201534ca6ae",
+      "size_bytes": 489,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "PIL",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "check_mapping_proposal.py",
+      "sha256": "ac6e0a5af401f08648d4dcb3700e5b280dcd9c1fff01dd5ddef09a8b7d5d1d43",
+      "size_bytes": 3220,
+      "category": "legacy mapping QA",
+      "role": "qc-reviewer",
+      "risk": "hard-coded local paths",
+      "notes": "Hard-coded Windows source paths; inspect actual files first. Do not run blindly.",
+      "imports": [
+        "re"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "check_production_script.py",
+      "sha256": "d7867b4387e886fe7638dd465339d98b86e8a4522d79bb1248d435f322dc0155",
+      "size_bytes": 2251,
+      "category": "legacy mapping QA",
+      "role": "qc-reviewer",
+      "risk": "hard-coded local paths",
+      "notes": "Hard-coded Windows source paths; inspect actual files first. Do not run blindly.",
+      "imports": [
+        "hashlib",
+        "re",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "check_subtitle_sync.py",
+      "sha256": "99c147c3b9c79e4569d28b075171847ae4dd977b9c5b1b3e4542905c4a2d36a3",
+      "size_bytes": 3466,
+      "category": "legacy prototype",
+      "role": "audio-director / visual-director / qc-reviewer",
+      "risk": "legacy compatibility unverified",
+      "notes": "Older excerpt/prototype; some import active timeline.py now set to prologue. Never use for Chapter I without reconciliation and explicit revision.",
+      "imports": [
+        "json",
+        "os",
+        "re",
+        "sys",
+        "timeline"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "check_timeline_full.py",
+      "sha256": "f05126c74a0b031d34db022aba30d5811e32e62fc34d709cd71c034914b9e1f8",
+      "size_bytes": 11089,
+      "category": "active prologue",
+      "role": "audio-director / qc-reviewer",
+      "risk": "fixed output paths; review and back up",
+      "notes": "Full prologue only; scripts may write reports or mastered assets at fixed paths. Do not treat as full episode.",
+      "imports": [
+        "json",
+        "os",
+        "re",
+        "sys",
+        "timeline"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "convert_and_sheet.py",
+      "sha256": "57a6c329109da2b3ee8e1b39cd9cf8631ce25eac3e5b51c0a2a7aae19ad00d40",
+      "size_bytes": 951,
+      "category": "debug / image helpers",
+      "role": "visual-director",
+      "risk": "may write or overwrite derivatives",
+      "notes": "Use only with unique destination and documented inputs, avoid default fixed outputs.",
+      "imports": [
+        "PIL",
+        "os",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "crop_grid.py",
+      "sha256": "c253349acf0bf275ddbfc5ac60889201290967d0e7d5f78eeef0935217b07a3d",
+      "size_bytes": 987,
+      "category": "debug / image helpers",
+      "role": "visual-director",
+      "risk": "may write or overwrite derivatives",
+      "notes": "Use only with unique destination and documented inputs, avoid default fixed outputs.",
+      "imports": [
+        "PIL",
+        "os",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "crop_plain.py",
+      "sha256": "c54f3db4316b69364debbcf81242a8b974ca74096f9a0a8982227ca5fd8ad2ed",
+      "size_bytes": 507,
+      "category": "debug / image helpers",
+      "role": "visual-director",
+      "risk": "may write or overwrite derivatives",
+      "notes": "Use only with unique destination and documented inputs, avoid default fixed outputs.",
+      "imports": [
+        "PIL",
+        "os",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "debug_char_asset.py",
+      "sha256": "ef5565d02db33b4e308270fa95d98add547721ba3c1b70dbbbf9d01793d4a380",
+      "size_bytes": 2033,
+      "category": "debug / image helpers",
+      "role": "visual-director",
+      "risk": "may write or overwrite derivatives",
+      "notes": "Use only with unique destination and documented inputs, avoid default fixed outputs.",
+      "imports": [
+        "PIL",
+        "numpy",
+        "os",
+        "render_video",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "debug_mix.py",
+      "sha256": "162ed7f7c3b8b4b6f5db7bd327768d12cd2b0a1daa26fd94adcb016a7db69946",
+      "size_bytes": 2483,
+      "category": "debug / image helpers",
+      "role": "visual-director",
+      "risk": "may write or overwrite derivatives",
+      "notes": "Use only with unique destination and documented inputs, avoid default fixed outputs.",
+      "imports": [
+        "json",
+        "numpy",
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "diff_stills.py",
+      "sha256": "85b795ff69979053db9707b078d84cda7b0efd920afd87927bf86b73f5f08bb4",
+      "size_bytes": 1098,
+      "category": "QA imagery",
+      "role": "qc-reviewer",
+      "risk": "may render or overwrite outputs",
+      "notes": "Read source and exact arguments before running. Some create images/reports at fixed paths.",
+      "imports": [
+        "PIL",
+        "numpy",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "download_char_assets.py",
+      "sha256": "c0f0298135dafd3211f2acbfbd017f9b8327beea93270c404c0ffebce8e3d94d",
+      "size_bytes": 1931,
+      "category": "external source discovery",
+      "role": "lore-researcher / visual-director",
+      "risk": "network and rights review",
+      "notes": "External retrieval requires approval; wiki images/claims are candidate sources, not license or canon proof.",
+      "imports": [
+        "os",
+        "urllib"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "download_char_assets2.py",
+      "sha256": "aa791a694c1da4eb6ee6dabbcdcb804e5fd63f25e9d7e21971d9af862b886b39",
+      "size_bytes": 1056,
+      "category": "external source discovery",
+      "role": "lore-researcher / visual-director",
+      "risk": "network and rights review",
+      "notes": "External retrieval requires approval; wiki images/claims are candidate sources, not license or canon proof.",
+      "imports": [
+        "os",
+        "urllib"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "download_wiki_images.py",
+      "sha256": "54bc5e07b43377caa92aaabff343835a9bb1feb2c377c0c4f1c592880aeff711",
+      "size_bytes": 1679,
+      "category": "external source discovery",
+      "role": "lore-researcher / visual-director",
+      "risk": "network and rights review",
+      "notes": "External retrieval requires approval; wiki images/claims are candidate sources, not license or canon proof.",
+      "imports": [
+        "json",
+        "os",
+        "sys",
+        "urllib"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "dump_segments.py",
+      "sha256": "1bb3c999917bc7d2c93c964fa371b5812c4ea5074e6ef4c77b7498f269ba7b75",
+      "size_bytes": 842,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "json",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "extract_encoded_checks.py",
+      "sha256": "a224cfdc7206e207202560aad092b0a0fbcc8331adcb8e8824061a29e1854fc0",
+      "size_bytes": 1783,
+      "category": "QA imagery",
+      "role": "qc-reviewer",
+      "risk": "may render or overwrite outputs",
+      "notes": "Read source and exact arguments before running. Some create images/reports at fixed paths.",
+      "imports": [
+        "PIL",
+        "json",
+        "os",
+        "subprocess"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "extract_encoded_rev2.py",
+      "sha256": "90aa312442a51eeb6348f422d41a81f396ccedf45f9117e24f0fffef97deb7ff",
+      "size_bytes": 3331,
+      "category": "QA imagery",
+      "role": "qc-reviewer",
+      "risk": "may render or overwrite outputs",
+      "notes": "Read source and exact arguments before running. Some create images/reports at fixed paths.",
+      "imports": [
+        "PIL",
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "final_manifest.py",
+      "sha256": "70f9129a6ea9bbb31cb0c2a023c733a85ef8adc5c377844f9106a8ff2ef803f7",
+      "size_bytes": 1573,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "hashlib",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "grid_preview.py",
+      "sha256": "6113be5040583e23e99d6a9db9ba86e37506c8cdf0311027790e7257d81ada2c",
+      "size_bytes": 880,
+      "category": "debug / image helpers",
+      "role": "visual-director",
+      "risk": "may write or overwrite derivatives",
+      "notes": "Use only with unique destination and documented inputs, avoid default fixed outputs.",
+      "imports": [
+        "PIL",
+        "os",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "image_dims.py",
+      "sha256": "0816cc581776c5ae0f6e16081747d434e63c9bea59812973f6d276b51a0f8bf5",
+      "size_bytes": 346,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "PIL",
+        "os",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "inspect_underground.py",
+      "sha256": "2cc49ce4d5a7ea86c52b06e4933152f967ae446f096ace1d122e21e262301031",
+      "size_bytes": 1055,
+      "category": "debug / image helpers",
+      "role": "visual-director",
+      "risk": "may write or overwrite derivatives",
+      "notes": "Use only with unique destination and documented inputs, avoid default fixed outputs.",
+      "imports": [
+        "PIL",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "list_pkgs.py",
+      "sha256": "fcbccae2a3e7a4c057bf8d0d40fbec90a3d33b526bf8531d774ebdb9a51ee13a",
+      "size_bytes": 207,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "importlib"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "make_contact_sheet.py",
+      "sha256": "b69e25c59f1a02bb5f04e5cf9043008956a28ab35ce6acb0cddd9b4114f21d26",
+      "size_bytes": 1696,
+      "category": "QA imagery",
+      "role": "qc-reviewer",
+      "risk": "may render or overwrite outputs",
+      "notes": "Read source and exact arguments before running. Some create images/reports at fixed paths.",
+      "imports": [
+        "PIL",
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "make_qa_sheets.py",
+      "sha256": "03ac4e0e33d866a825df07fd6f2e24f4a0649b8e7f4648ab5c5ef702da7d7cad",
+      "size_bytes": 1218,
+      "category": "QA imagery",
+      "role": "qc-reviewer",
+      "risk": "may render or overwrite outputs",
+      "notes": "Read source and exact arguments before running. Some create images/reports at fixed paths.",
+      "imports": [
+        "PIL",
+        "glob",
+        "os",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "make_rev2_stills.py",
+      "sha256": "2604e7fbaa25ae6bf4dd1de9b8b001853dcda1fb20a97793ab9e103665c05788",
+      "size_bytes": 2221,
+      "category": "QA imagery",
+      "role": "qc-reviewer",
+      "risk": "may render or overwrite outputs",
+      "notes": "Read source and exact arguments before running. Some create images/reports at fixed paths.",
+      "imports": [
+        "PIL",
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "mux_prologue.py",
+      "sha256": "42e112bad52d89133afde8c57ab3b809d7e1a380d983b9c2b4ae9c31fb580272",
+      "size_bytes": 945,
+      "category": "active prologue / render orchestration",
+      "role": "visual-director",
+      "risk": "high: fixed chunks and/or -y",
+      "notes": "Existing orchestration uses fixed temp paths and may overwrite/delete derived outputs. Do not launch concurrently or use resume merely by frame count; prefer fresh plan.",
+      "imports": [
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "prep_characters.py",
+      "sha256": "d28e0e1e00f8a329a2136912349d8608b7dfbe54c6b0f0dbdb5cc4eda249d950",
+      "size_bytes": 6134,
+      "category": "asset preparation",
+      "role": "visual-director",
+      "risk": "writes fixed assets",
+      "notes": "Authorize derivative creation, preserve originals, rights review; avoid reprocessing approved assets.",
+      "imports": [
+        "PIL",
+        "cv2",
+        "numpy",
+        "os",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "prep_ruu_gc_test.py",
+      "sha256": "ad87c2412ffcf4925afdfb2b834a50ebf1bd78781f2554b359c226aefd3b7ee3",
+      "size_bytes": 1203,
+      "category": "asset preparation",
+      "role": "visual-director",
+      "risk": "writes fixed assets",
+      "notes": "Authorize derivative creation, preserve originals, rights review; avoid reprocessing approved assets.",
+      "imports": [
+        "PIL",
+        "cv2",
+        "numpy",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "prep_thunderbird.py",
+      "sha256": "e87c1ad420088bdbc3a291bdffb6b4b99cd58e59eee94b3d80e178dd87571175",
+      "size_bytes": 2568,
+      "category": "asset preparation",
+      "role": "visual-director",
+      "risk": "writes fixed assets",
+      "notes": "Authorize derivative creation, preserve originals, rights review; avoid reprocessing approved assets.",
+      "imports": [
+        "PIL",
+        "cv2",
+        "numpy",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "prepare_assets.py",
+      "sha256": "905fd15fcac564c102a8199e6cf7c7c29e6d38f3ee0b4e19ac6de2730bed8cf2",
+      "size_bytes": 7101,
+      "category": "asset preparation",
+      "role": "visual-director",
+      "risk": "writes fixed assets",
+      "notes": "Authorize derivative creation, preserve originals, rights review; avoid reprocessing approved assets.",
+      "imports": [
+        "cv2",
+        "json",
+        "numpy",
+        "os",
+        "shutil",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "preview_char_assets.py",
+      "sha256": "1838c66abb62709904702a6751c80c36f3e32f1fc98822a80dc4ddb70ae4c9fd",
+      "size_bytes": 695,
+      "category": "debug / image helpers",
+      "role": "visual-director",
+      "risk": "may write or overwrite derivatives",
+      "notes": "Use only with unique destination and documented inputs, avoid default fixed outputs.",
+      "imports": [
+        "PIL",
+        "os",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "probe_char_imgs.py",
+      "sha256": "aa2a422637d74496e320ff4f3dc7b8db8b550cff006447353d644976bf4d7d1c",
+      "size_bytes": 1350,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "PIL",
+        "numpy",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "probe_eye.py",
+      "sha256": "caf821fbe38e846101ef34a1075967770f9e03701a8330ac5aea85c3366b6781",
+      "size_bytes": 1189,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "PIL",
+        "numpy",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "probe_ruu_cutout.py",
+      "sha256": "c6f5a213219dba7c3e261f2ab7a1116bb8f9a3408b084309e865f94bedbb685b",
+      "size_bytes": 1043,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "PIL",
+        "numpy",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "probe_src_sizes.py",
+      "sha256": "06f0eb707d50c3f10abed8b7be58d5c65b3cb4db5638fa32bf2258ec022b5150",
+      "size_bytes": 666,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "PIL",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "probe_tb_colors.py",
+      "sha256": "9f458b5131945b50054b474d82ec55d9dcd2dfda1b8002e8fccd03ce5cd0290e",
+      "size_bytes": 1480,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "PIL",
+        "numpy",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "qa_audio_full.py",
+      "sha256": "7a51de80e3bc8a66ddeaa287f6584ad506ccae1211f2735f4b8c9ff589c13cd5",
+      "size_bytes": 5500,
+      "category": "active prologue",
+      "role": "audio-director / qc-reviewer",
+      "risk": "fixed output paths; review and back up",
+      "notes": "Full prologue only; scripts may write reports or mastered assets at fixed paths. Do not treat as full episode.",
+      "imports": [
+        "json",
+        "numpy",
+        "os",
+        "re",
+        "subprocess",
+        "sys",
+        "timeline"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "qa_av_sync_full.py",
+      "sha256": "3ed76c2664fc09d68e6dbd78f632fd2e8d5ea2a5993481c06ad845336e0c2393",
+      "size_bytes": 3033,
+      "category": "active prologue",
+      "role": "audio-director / qc-reviewer",
+      "risk": "fixed output paths; review and back up",
+      "notes": "Full prologue only; scripts may write reports or mastered assets at fixed paths. Do not treat as full episode.",
+      "imports": [
+        "hashlib",
+        "json",
+        "numpy",
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "qa_video.py",
+      "sha256": "f5084f6ee90db5642bb8a933e424b5a7f4ada85ffa5f1cd8ff55f50ab9f8791b",
+      "size_bytes": 3920,
+      "category": "legacy prototype",
+      "role": "audio-director / visual-director / qc-reviewer",
+      "risk": "legacy compatibility unverified",
+      "notes": "Older excerpt/prototype; some import active timeline.py now set to prologue. Never use for Chapter I without reconciliation and explicit revision.",
+      "imports": [
+        "json",
+        "os",
+        "re",
+        "subprocess",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "qa_video_full.py",
+      "sha256": "79f84c9878559a0237e9ff27df891485fb54bce1e6c0e77e96eebf2e09c5144f",
+      "size_bytes": 4628,
+      "category": "active prologue",
+      "role": "audio-director / qc-reviewer",
+      "risk": "fixed output paths; review and back up",
+      "notes": "Full prologue only; scripts may write reports or mastered assets at fixed paths. Do not treat as full episode.",
+      "imports": [
+        "json",
+        "os",
+        "re",
+        "subprocess",
+        "sys",
+        "timeline"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "render_parallel.py",
+      "sha256": "5a3f03ce396a0fa9644146a845e17c7f98c4a86a464af5e3ed432e156e82629e",
+      "size_bytes": 2841,
+      "category": "legacy prototype",
+      "role": "audio-director / visual-director / qc-reviewer",
+      "risk": "legacy compatibility unverified",
+      "notes": "Older excerpt/prototype; some import active timeline.py now set to prologue. Never use for Chapter I without reconciliation and explicit revision.",
+      "imports": [
+        "argparse",
+        "os",
+        "subprocess",
+        "sys",
+        "time",
+        "timeline"
+      ],
+      "flags": [
+        "--out",
+        "--subs",
+        "--workers"
+      ],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "render_parallel_full.py",
+      "sha256": "ee651f114be49755a53e606750a13cac6054b43bde1cf890e64efdb3b3451c3a",
+      "size_bytes": 5916,
+      "category": "active prologue / render orchestration",
+      "role": "visual-director",
+      "risk": "high: fixed chunks and/or -y",
+      "notes": "Existing orchestration uses fixed temp paths and may overwrite/delete derived outputs. Do not launch concurrently or use resume merely by frame count; prefer fresh plan.",
+      "imports": [
+        "argparse",
+        "json",
+        "os",
+        "subprocess",
+        "sys",
+        "time",
+        "timeline"
+      ],
+      "flags": [
+        "--chunks",
+        "--out",
+        "--resume",
+        "--subs",
+        "--workers"
+      ],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "render_revision_pieces.py",
+      "sha256": "fb3fbb03e7d5e6279b8439227f6eec6c9b8e7670255aed2f1cfb4074de2039e8",
+      "size_bytes": 6499,
+      "category": "active prologue / render orchestration",
+      "role": "visual-director",
+      "risk": "high: fixed chunks and/or -y",
+      "notes": "Existing orchestration uses fixed temp paths and may overwrite/delete derived outputs. Do not launch concurrently or use resume merely by frame count; prefer fresh plan.",
+      "imports": [
+        "argparse",
+        "json",
+        "os",
+        "subprocess",
+        "sys",
+        "time",
+        "timeline"
+      ],
+      "flags": [
+        "--no-mux",
+        "--only",
+        "--out",
+        "--workers"
+      ],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "render_video.py",
+      "sha256": "0a40075a66de315c5b3cced70afe87153666cffb975f748cb26a408a44673172",
+      "size_bytes": 29604,
+      "category": "active prologue",
+      "role": "visual-director",
+      "risk": "review before use",
+      "notes": "Prologue-specific timeline and compositor. Renderer output uses ffmpeg -y: always choose fresh destination.",
+      "imports": [
+        "PIL",
+        "argparse",
+        "cv2",
+        "math",
+        "numpy",
+        "os",
+        "subprocess",
+        "sys",
+        "time",
+        "timeline"
+      ],
+      "flags": [
+        "--no-subs",
+        "--out",
+        "--qa-dir",
+        "--stills",
+        "--subs",
+        "--t0",
+        "--t1"
+      ],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "scan_references.py",
+      "sha256": "f31e33a213b6e2930a73cbced43b95292d524fbb476facd79cfd9ddc2212fefb",
+      "size_bytes": 1017,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "collections",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "sheet_selected.py",
+      "sha256": "dd6b5396c41844b5e11cd2cf7ac289043206cf60f0a20d8374a99a9e305c8b97",
+      "size_bytes": 786,
+      "category": "debug / image helpers",
+      "role": "visual-director",
+      "risk": "may write or overwrite derivatives",
+      "notes": "Use only with unique destination and documented inputs, avoid default fixed outputs.",
+      "imports": [
+        "PIL",
+        "os",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "show_imageinfo.py",
+      "sha256": "3f950dce218225f213d88a4eaa3f7ae5dd2f326651c47041285b94ae3086dcd4",
+      "size_bytes": 307,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "json",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "show_segments.py",
+      "sha256": "b9a5050519e595eb769457989e3283610da7f45b5b94cf9f7cbc1d00813272d8",
+      "size_bytes": 636,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "json",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "show_words.py",
+      "sha256": "3623319a6dba91201d57e49a99d464ca167cb7d3ecb563d965f5ce14b99e4644",
+      "size_bytes": 436,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "json",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "summarize_sub_margins.py",
+      "sha256": "bfb01b2ffb2f075abcf9e1947a9d0f01eadb2fe47b71c52d85866ead7c2185ef",
+      "size_bytes": 881,
+      "category": "inspection",
+      "role": "project-coordinator / audio-director / qc-reviewer",
+      "risk": "verify inputs; may fail missing dependencies",
+      "notes": "Inspection or analysis helpers, some fixed paths; no claims of verified output until run.",
+      "imports": [
+        "json",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "timeline.py",
+      "sha256": "6f48312cfb7d24eac4dfdeefa0f0fe294035bff0d986a1dd817cbb3d957cb15c",
+      "size_bytes": 28808,
+      "category": "active prologue",
+      "role": "visual-director",
+      "risk": "review before use",
+      "notes": "Prologue-specific timeline and compositor. Renderer output uses ffmpeg -y: always choose fresh destination.",
+      "imports": [
+        "json",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "timeline_ch1_prototype.py",
+      "sha256": "e55b89b2d63f96b4cc677ef2cc1dea2edc66be61cc60b8d3770079daeeace3d3",
+      "size_bytes": 12091,
+      "category": "legacy prototype",
+      "role": "audio-director / visual-director / qc-reviewer",
+      "risk": "legacy compatibility unverified",
+      "notes": "Older excerpt/prototype; some import active timeline.py now set to prologue. Never use for Chapter I without reconciliation and explicit revision.",
+      "imports": [
+        "json",
+        "os"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "transcribe_full.py",
+      "sha256": "deff67604938e64675251077d333eee4667d084b91c653a2d8154a14e4f1b4f7",
+      "size_bytes": 2442,
+      "category": "transcription",
+      "role": "audio-director",
+      "risk": "may download model or overwrite JSON",
+      "notes": "Whisper/Torch, not Qwen TTS. Use existing transcript if appropriate; confirm actual model cache/compute and unique output.",
+      "imports": [
+        "json",
+        "sys",
+        "time",
+        "torch",
+        "whisper"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "transcribe_snippet.py",
+      "sha256": "286a5639bb73c6446f1beeaec46b41c97ae8456a6ec097039d0a4ce6b38d4e7d",
+      "size_bytes": 869,
+      "category": "transcription",
+      "role": "audio-director",
+      "risk": "may download model or overwrite JSON",
+      "notes": "Whisper/Torch, not Qwen TTS. Use existing transcript if appropriate; confirm actual model cache/compute and unique output.",
+      "imports": [
+        "sys",
+        "torch",
+        "whisper"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "transcribe_words.py",
+      "sha256": "ccd964c955c953efca0a0ab1f5b31d885d267ddda1d38b477e4751efa9f72e17",
+      "size_bytes": 1626,
+      "category": "transcription",
+      "role": "audio-director",
+      "risk": "may download model or overwrite JSON",
+      "notes": "Whisper/Torch, not Qwen TTS. Use existing transcript if appropriate; confirm actual model cache/compute and unique output.",
+      "imports": [
+        "json",
+        "sys",
+        "whisper"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "verify_narration_excerpt.py",
+      "sha256": "2d40cda05275056a0f2c9f1b825c5229a2e43d82cc3bdabb51ee8a7ea8027dc7",
+      "size_bytes": 2312,
+      "category": "legacy prototype",
+      "role": "audio-director / visual-director / qc-reviewer",
+      "risk": "legacy compatibility unverified",
+      "notes": "Older excerpt/prototype; some import active timeline.py now set to prologue. Never use for Chapter I without reconciliation and explicit revision.",
+      "imports": [
+        "numpy",
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "wiki_images.py",
+      "sha256": "96430aa54b3067356d3ee02dc7316f1e47e32501a744eb02e2ba87062034547d",
+      "size_bytes": 1666,
+      "category": "external source discovery",
+      "role": "lore-researcher / visual-director",
+      "risk": "network and rights review",
+      "notes": "External retrieval requires approval; wiki images/claims are candidate sources, not license or canon proof.",
+      "imports": [
+        "json",
+        "sys",
+        "urllib"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    },
+    {
+      "name": "wiki_search_files.py",
+      "sha256": "e30cbf89ac38abe104224ec95315b489e23a9dcb24cddd910bdfcead742356f5",
+      "size_bytes": 1130,
+      "category": "external source discovery",
+      "role": "lore-researcher / visual-director",
+      "risk": "network and rights review",
+      "notes": "External retrieval requires approval; wiki images/claims are candidate sources, not license or canon proof.",
+      "imports": [
+        "json",
+        "sys",
+        "urllib"
+      ],
+      "flags": [],
+      "syntax": "AST parsed"
+    }
+  ],
+  "prologue": {
+    "episode_id": "s01-a01-e01",
+    "part_id": "p00",
+    "observed_title": "A Land Beyond the Mist",
+    "previous_outline_title": "The Island That Time Forgot",
+    "episode_dir": "episodes/ep01-tragedy-of-ruu-and-thunderbird",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "timeline_seconds": 162.0,
+    "narration_seconds": 157.92,
+    "tail_seconds": 4.08,
+    "frames": 4860,
+    "narration_path": "episode1prologue.wav",
+    "expected_narration_sha256": "5badf3de5c47e96d2c595b6674fbd09329a33c0783d76e9d443d98a1a955046a",
+    "mix_path": "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/audio/ep01_prologue_mix_master.wav",
+    "transcript_path": "_work/transcripts/episode1prologue_medium_words.json",
+    "renderer_assets": [
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_01_tsurumi_concept_art.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_02_tsurumi_island_wide.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_03_wakukau_shoal_aerial.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_04_oina_beach_fog_forest.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_05_autake_plains_stones.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_06_mt_kanna_storm.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_07_shirikoro_peak_mist.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_08_chirai_shrine_ruins.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_09_moshiri_ceremonial_site.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_10_autake_plains_closing.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/plates/plate_11_tsurumi_underground_ruins.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/overlays/fog/fog_soft.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/overlays/fog/fog_dense.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/overlays/fog/fog_wispy.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/overlays/fog/fog_ground.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/fonts/CormorantGaramond-Variable.ttf",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/fonts/Marcellus-Regular.ttf",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/characters/ruu_cutout.png",
+      "episodes/ep01-tragedy-of-ruu-and-thunderbird/exports/stills/characters/thunderbird_cutout.png"
+    ],
+    "renderer": "render_video.py",
+    "timeline": "timeline.py",
+    "observations": [
+      "All media facts are expectations from source code, not measured files.",
+      "Requires confirmation of title/manifest mismatch; preserve approved narration and titles.",
+      "No complete episode or chapter-specific timeline beyond prologue and old excerpt prototype was supplied."
+    ]
+  }
+}

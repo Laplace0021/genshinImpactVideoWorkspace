@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "kind": "episode",
+  "episode_id": "s01-a01-e01",
+  "title": "The Tragedy of Ruu and the Thunderbird",
+  "revision": 1,
+  "canon_cutoff": "7.1",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "preset": "fast",
+    "crf": 18
+  },
+  "parts": [
+    {
+      "chapter_id": "p00",
+      "path": "REPLACE/actual_approved_existing_prologue.mp4",
+      "owner_review_reference": "",
+      "expected_sha256": null
+    },
+    {
+      "chapter_id": "p01",
+      "path": "REPLACE/reviewed_p01_master.mp4",
+      "owner_review_reference": "",
+      "expected_sha256": null
+    },
+    {
+      "chapter_id": "p02",
+      "path": "REPLACE/reviewed_p02_master.mp4",
+      "owner_review_reference": "",
+      "expected_sha256": null
+    },
+    {
+      "chapter_id": "p03",
+      "path": "REPLACE/reviewed_p03_master.mp4",
+      "owner_review_reference": "",
+      "expected_sha256": null
+    },
+    {
+      "chapter_id": "p04",
+      "path": "REPLACE/reviewed_p04_master.mp4",
+      "owner_review_reference": "",
+      "expected_sha256": null
+    },
+    {
+      "chapter_id": "p05",
+      "path": "REPLACE/reviewed_p05_master.mp4",
+      "owner_review_reference": "",
+      "expected_sha256": null
+    },
+    {
+      "chapter_id": "p06",
+      "path": "REPLACE/reviewed_p06_master.mp4",
+      "owner_review_reference": "",
+      "expected_sha256": null
+    },
+    {
+      "chapter_id": "p07",
+      "path": "REPLACE/reviewed_p07_master.mp4",
+      "owner_review_reference": "",
+      "expected_sha256": null
+    },
+    {
+      "chapter_id": "p08",
+      "path": "REPLACE/reviewed_p08_master.mp4",
+      "owner_review_reference": "",
+      "expected_sha256": null
+    },
+    {
+      "chapter_id": "p09",
+      "path": "REPLACE/reviewed_p09_master.mp4",
+      "owner_review_reference": "",
+      "expected_sha256": null
+    }
+  ],
+  "template_note": "Replace each path and owner review. Protected p00 requires exact measured SHA, use actual existing export; optional caption_path per part. Match actual Studio chapter IDs."
+}

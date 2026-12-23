@@ -1,0 +1,1 @@
+Outgoing handoff JSON files are generated locally; share manually with ChatGPT. Store returned drafts in incoming/ as new files. Never include keys, access tokens or unnecessary private materials. The manifest revision and exact input/approval references control reconciliation.

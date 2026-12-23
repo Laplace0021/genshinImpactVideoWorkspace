@@ -1,0 +1,13 @@
+{
+  "canon_rules": {
+    "path": "references/canon-rules.md",
+    "status": "baseline_placeholder",
+    "review_reference": null
+  },
+  "lore_archive": {
+    "path": "references/lore-sources/Genshinstorysource.zip",
+    "status": "missing",
+    "review_reference": null
+  },
+  "note": "Owner must supply authoritative canon file and archive, or an explicit approved alternative dataset. Inspect version and record review reference before setting status to reviewed. Do not mark reviewed based on existence alone."
+}

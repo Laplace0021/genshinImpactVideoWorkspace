@@ -1,0 +1,12 @@
+# QC report — episode and revision
+- Exact export paths, checksums, command and runtime:
+- Editorial review: primary source IDs, version, uncertainty, character knowledge:
+- Rights/provider checks and fan-made distinction:
+- Audio: original WAV order and timing; playback intelligibility; music/SFX; no missing or clipping:
+- Video: expected/observed codec, resolution, duration, fps; frame/black-gap/cut review:
+- Subtitles: alignment, spelling, readability; verify actual playback:
+- Vertical crop and CTA/live YouTube URL (social only):
+- Findings (severity, exact location, evidence, remedy):
+- Tests not performed:
+- Recommendation (review needed / blocked / suitable for owner review):
+- Owner decision and artifact revision:

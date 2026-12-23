@@ -1,0 +1,6 @@
+# Project state — initial handoff
+Owner: Laplace. Current focus: S01-A01-E01, The Tragedy of Tsurumi Island / The Tragedy of Ruu and the Thunderbird.
+Existing production starter was reviewed; its canon-rules.md is a placeholder, not the complete rulebook. The original authoritative Genshinstorysource.zip and full canon-rules.md were not accessible for this build.
+Local OpenCode project/rendering and actual audio are not installed in or verified from this kit. Do not assume prologue or chapters are finished. Owner must bind the manifest to the real episode path and inspect files.
+Weekly release target replaces the earlier two-chapter-per-week release approach. Proposed YouTube release Saturday; short-form chapter adaptations follow the live YouTube episode. Existing Wednesday/Sunday 19–21 WIB production blocks were discussed earlier, but calendar state is not verified or modified by this kit. Confirm new cadence and actual capacity before changing events.
+Next actions: owner supplies authoritative rules/archive and approved audio/script; local director inventories files, requests missing evidence, completes readiness assessment; pilot one chapter/preview; benchmark rendering; build backlog before committing to the weekly cadence.

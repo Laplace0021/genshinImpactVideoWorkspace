@@ -1,0 +1,2 @@
+# Required source inputs
+Add your authoritative Genshinstorysource.zip (or an owner-approved alternative with recorded version coverage) here, alongside authorized source notes. Replace the *placeholder* references/canon-rules.md with the full project rulebook yourself. Record verified source paths, review references and status in studio/config/sources.json only after actual inspection. The agent should not assert facts until the relevant source pack is verified.
