@@ -422,9 +422,86 @@ def with_sample(ctx,scene_id,frames):
     ctx['sample']={'scene_id':scene_id,'frames':frames,'start_frame':scene['start_frame'],'mode':'visual-only first frames of original scene'}
     base=ctx['fingerprint'];new=hashlib.sha256(json.dumps({'base_fingerprint':base,'sample':ctx['sample']},sort_keys=True).encode()).hexdigest();ctx['report']['base_fingerprint']=base;ctx['report']['sample']=ctx['sample'];ctx['fingerprint']=new;ctx['report']['fingerprint']=new;return ctx
 
-def approval_check(root,ctx,approval_path):
+def preview_grant_check(root,ctx,grant,approval_path,workers,grant_sha256):
+    """A standing, owner-authored, local chapter preview grant, not a final receipt.
+    Does not infer rights: the owner-reviewed allowlist binds exact media hashes.
+    """
+    m=ctx['manifest'];report=ctx['report'];episode=m['episode_id'];chapter=m.get('chapter_id')
+    require(grant.get('schema_version')==1 and grant.get('grant_type')=='chapter_preview_v1'
+            and grant.get('approved') is True and grant.get('kind')=='chapter'
+            and grant.get('scope')=='preview','Invalid or inactive chapter preview grant')
+    require(m['kind']=='chapter' and grant.get('episode_id')==episode and grant.get('chapter_id')==chapter,
+            'Preview grant applies only to its exact chapter')
+    require(not(episode=='s01-a01-e01' and chapter=='p00'),'Protected prologue cannot use a preview grant')
+    relative=f'studio/engine/specs/{episode}/{chapter}-owner-preview-grant.local.json'
+    expected=root/relative
+    require(approval_path==expected.resolve() and expected.resolve()==expected
+            and not any((root/Path(*Path(relative).parts[:i])).is_symlink() for i in range(1,len(Path(relative).parts)+1)),
+            'Owner grant must be at the designated local-only owner path (no symlinks)')
+    owner=nonempty(grant.get('owner_reference'),'Owner grant owner_reference')
+    recorded=nonempty(grant.get('recorded_at'),'Owner grant recorded_at')
+    expiry=nonempty(grant.get('expires_at'),'Owner grant expires_at')
+    try:
+        start=dt.datetime.fromisoformat(recorded.replace('Z','+00:00'));end=dt.datetime.fromisoformat(expiry.replace('Z','+00:00'))
+        require(start.tzinfo is not None and end.tzinfo is not None,'Grant timestamps must include timezone')
+        require(start<=dt.datetime.now(dt.timezone.utc)<end and end-start<=dt.timedelta(days=30),'Grant expired, not active, or exceeds 30 days')
+    except ValueError as e:raise EngineError('Invalid grant timestamp') from e
+    require(grant.get('canon_cutoff')==m.get('canon_cutoff'),'Preview grant canon cutoff changed')
+    require(grant.get('duration_frames')==ctx['total'] and grant.get('tail_frames')==m.get('tail_frames',0)
+            and grant.get('narration_start_frame')==m['narration'].get('start_frame',0),'Preview grant timing changed')
+    for k in ('width','height','fps'):
+        require(grant.get('video',{}).get(k)==ctx['settings'][k],'Preview grant video setting changed: '+k)
+    require(workers<=integer(grant.get('max_workers'),'grant.max_workers',1,4),'Preview grant worker limit exceeded')
+    require(not ctx.get('sample') or grant.get('allow_samples') is True,'Grant does not allow separate samples')
+    require(grant.get('authentic_visuals_only') is True and grant.get('narration_only') is True,
+            'Grant must be private authentic-visual, narration-only mode')
+    require(not m.get('audio_tracks',[]),'Preview grant permits narration only')
+    require(m['narration'].get('gain_db',0)==grant.get('narration_gain_db',0),'Narration output gain changed')
+    require(report['narration']['sha256']==grant.get('narration_sha256'),'Preview grant narration SHA-256 changed')
+    sp=path(root,grant.get('script_path'));sh=hash_file(sp)
+    require(sh==grant.get('script_sha256'),'Preview grant approved script SHA-256 changed')
+    normalize=lambda s:' '.join(s.split())
+    require(m.get('burn_captions') is True and normalize(' '.join(c['text'] for c in m.get('captions',[])))==normalize(sp.read_text(encoding='utf-8-sig')),
+            'Caption wording must match the entire approved narration script; only wrapping/timing may change')
+    require(all(s.get('kind') in ('image','video') for s in m['scenes']),'Authentic preview forbids placeholder/title cards')
+    allowed=grant.get('assets');require(isinstance(allowed,list) and allowed,'Preview grant asset allowlist missing')
+    by_hash={}
+    for row in allowed:
+        require(isinstance(row,dict),'Invalid preview grant asset entry')
+        h=row.get('sha256');require(isinstance(h,str) and re.fullmatch(r'[0-9a-f]{64}',h) and h not in by_hash,'Invalid/duplicate asset SHA-256 in grant')
+        require(row.get('kind') in ('image','video','font') and row.get('scope')=='private_preview'
+                and row.get('review_status')=='eligible','Grant asset needs eligible private-preview decision')
+        nonempty(row.get('source'),'Grant asset source')
+        nonempty(row.get('rights_basis'),'Grant asset applicable usage basis')
+        nonempty(row.get('review_reference'),'Grant asset rights review reference')
+        if row['kind'] in ('image','video'):
+            require(row.get('authentic_game_material') is True and row.get('crop_allowed') is True,
+                    'Game visual must be authenticated and crop/animation use reviewed')
+        by_hash[h]=row
+    for aid,info in ctx['assets'].items():
+        a=info['asset'];typ=a['kind'];h=ctx['inputs'][canonical(root,info['path'])]
+        if aid==m['narration']['asset_id']:continue
+        require(typ in ('image','video','font') and h in by_hash and by_hash[h]['kind']==typ,
+                'Asset not in owner-reviewed preview allowlist: '+aid)
+        require(a.get('rights_status')!='placeholder' and not a.get('reconstruction',False),
+                'Placeholder or reconstruction is not permitted by authentic preview grant: '+aid)
+        require(a.get('scope')!='reference_only' and a.get('render_allowed') is not False,
+                'Reference-only asset in technical manifest: '+aid)
+        if typ=='font':require(a.get('rights_status')=='approved','Font needs approved usage')
+    # A grant does not set final rights or Studio gates. Derive a run receipt
+    # using this exact validated fingerprint; snapshot the grant separately.
+    return {'approved':True,'kind':'chapter','scope':'preview','fingerprint':ctx['fingerprint'],
+            'owner_reference':owner,'recorded_at':recorded,'authorization':'standing_chapter_preview_grant',
+            'grant_sha256':grant_sha256,'grant_path':relative,'script_path':canonical(root,sp),
+            'script_sha256':sh,'expires_at':expiry,'note':'Private review only; no release or final approval.',
+            'asset_review_count':len(by_hash)}
+
+def approval_check(root,ctx,approval_path,workers=1):
     require(approval_path is not None,'Execution requires a separate owner approval JSON file')
-    a=read_json(approval_path);require(a.get('approved') is True and a.get('fingerprint')==ctx['fingerprint'] and a.get('kind')==ctx['manifest']['kind'] and a.get('owner_reference') and a.get('recorded_at'),'Missing/stale approval for exact plan fingerprint; owner must approve actual input revisions')
+    raw=approval_path.read_bytes();a=json.loads(raw)
+    require(isinstance(a,dict),'Approval must be an object')
+    if a.get('grant_type') is not None:return preview_grant_check(root,ctx,a,approval_path,workers,hashlib.sha256(raw).hexdigest())
+    require(a.get('approved') is True and a.get('fingerprint')==ctx['fingerprint'] and a.get('kind')==ctx['manifest']['kind'] and a.get('owner_reference') and a.get('recorded_at'),'Missing/stale approval for exact plan fingerprint; owner must approve actual input revisions')
     scope=a.get('scope');require(scope in ('preview','final','promotion'),'approval scope must be preview, final or promotion')
     if ctx.get('sample'):require(scope=='preview','Scene sample requires preview approval')
     if ctx['manifest']['kind']=='chapter':require(scope in ('preview','final'),'Chapter requires preview or final scope')
@@ -436,23 +513,34 @@ def approval_check(root,ctx,approval_path):
     return a
 
 def execute(root,manifest,ctx,approval,run_id,workers):
-    a=approval_check(root,ctx,approval);require(isinstance(run_id,str) and ID_RE.fullmatch(run_id),'Run ID must be 1..64 letters/digits/hyphen/underscore');m=ctx['manifest'];bucket=m.get('chapter_id') or m['kind'];rel=f'studio/engine/runs/{m["episode_id"]}/{bucket}/{run_id}';run=path(root,rel,False)
+    a=approval_check(root,ctx,approval,workers);require(isinstance(run_id,str) and ID_RE.fullmatch(run_id),'Run ID must be 1..64 letters/digits/hyphen/underscore');m=ctx['manifest'];bucket=m.get('chapter_id') or m['kind'];rel=f'studio/engine/runs/{m["episode_id"]}/{bucket}/{run_id}';run=path(root,rel,False)
     # Reserve a distinct new directory; never overwrite or clean old runs.
     require(not run.exists(),'Run directory already exists; choose a new run ID');require(not any((root/Path(*Path(rel).parts[:i])).is_symlink() for i in range(1,len(Path(rel).parts)+1)),'Output path cannot contain symlink components');run.mkdir(parents=True,exist_ok=False)
     with (run/'plan.json').open('x',encoding='utf-8') as f:json.dump(ctx['report'],f,indent=2,ensure_ascii=False)
     with (run/'manifest.snapshot.json').open('xb') as f:f.write(manifest.read_bytes())
-    with (run/'approval.snapshot.json').open('xb') as f:f.write(approval.read_bytes())
+    if a.get('authorization')=='standing_chapter_preview_grant':
+        grant_bytes=approval.read_bytes()
+        require(hashlib.sha256(grant_bytes).hexdigest()==a['grant_sha256'],'Owner grant changed after authorization')
+        with (run/'grant.snapshot.json').open('xb') as f:f.write(grant_bytes)
+        with (run/'approval.snapshot.json').open('x',encoding='utf-8') as f:json.dump(a,f,indent=2,ensure_ascii=False)
+    else:
+        with (run/'approval.snapshot.json').open('xb') as f:f.write(approval.read_bytes())
     try:
         # Recheck file hashes before any render, protect against stale plans. Concurrent mutation is prohibited.
         for rel,d in ctx['inputs'].items():require(hash_file(path(root,rel))==d,'Input changed after validation: '+rel)
         require(hashlib.sha256(manifest.read_bytes()).hexdigest()==ctx['report']['fingerprint_material']['manifest_sha256'],'Manifest changed after validation')
+        if a.get('authorization')=='standing_chapter_preview_grant':
+            require(hash_file(approval)==a['grant_sha256'] and hash_file(path(root,a['script_path']))==a['script_sha256'],'Owner grant or approved script changed before render')
         if ctx.get('sample'):
             ss=ctx['sample'];sc=next(s for s in m['scenes'] if s['id']==ss['scene_id']);_,result_check=render_scene(sc,0,ctx,run,ss['frames']);result={'sample':result_check,'scope':'visual only; no narration, final join or publication'}
         elif m['kind']=='chapter':result=render_chapter(ctx,run,workers)
         elif m['kind']=='episode':result=render_episode(ctx,run)
         else:result=render_vertical(ctx,run)
         for rel,d in ctx['inputs'].items():require(hash_file(path(root,rel))==d,'Input changed during run: '+rel)
+        if a.get('authorization')=='standing_chapter_preview_grant':
+            require(hash_file(approval)==a['grant_sha256'] and hash_file(path(root,a['script_path']))==a['script_sha256'],'Owner grant or approved script changed during render')
         report={'status':'rendered_needs_review','kind':m['kind'],'episode_id':m['episode_id'],'chapter_id':m.get('chapter_id'),'scope':a['scope'],'fingerprint':ctx['fingerprint'],'run_directory':canonical(root,run),'result':result,'note':'Objective stream/frame checks only. Human canon, rights, visual playback, subtitle/audio alignment and final approval are still required. No publication performed.'}
+        if a.get('authorization'):report['authorization']={k:a[k] for k in ('authorization','grant_path','grant_sha256','script_sha256','expires_at')}
         with (run/'report.json').open('x',encoding='utf-8') as f:json.dump(report,f,indent=2,ensure_ascii=False)
         return report
     except Exception as e:
@@ -465,13 +553,13 @@ def main(argv=None):
         p=sub.add_parser(k);p.add_argument('manifest',help='workspace-relative JSON manifest')
         if k in ('sample-plan','sample'):
             p.add_argument('--scene',required=True);p.add_argument('--frames',type=int,required=True)
-        if k in ('render','sample'):p.add_argument('--approval',required=True,help='workspace-relative approved fingerprint receipt');p.add_argument('--run-id',required=True);p.add_argument('--workers',type=int,default=1);p.add_argument('--execute',action='store_true',required=True,help='explicitly execute after approval')
+        if k in ('render','sample'):p.add_argument('--approval',required=True,help='owner fingerprint receipt or designated standing chapter preview grant');p.add_argument('--run-id',required=True);p.add_argument('--workers',type=int,default=1);p.add_argument('--execute',action='store_true',required=True,help='explicitly execute within actual owner authorization')
     args=ap.parse_args(argv);r=args.root.resolve()
     try:
         mp=path(r,args.manifest);ctx=validate(r,mp)
         if args.command in ('sample-plan','sample'):ctx=with_sample(ctx,args.scene,args.frames)
         if args.command in ('render','sample'):integer(args.workers,'workers',1,4);out=execute(r,mp,ctx,path(r,args.approval),args.run_id,args.workers)
-        else:out=dict(ctx['report'],status='planned_no_execution' if args.command in ('plan','sample-plan') else 'validated',next_action='Review evidence, inputs, exact fingerprint and obtain owner approval; no files written.')
+        else:out=dict(ctx['report'],status='planned_no_execution' if args.command in ('plan','sample-plan') else 'validated',next_action='Review evidence and validate owner authorization (exact receipt or eligible standing chapter preview grant); no files written.')
         print(json.dumps(out,indent=2,ensure_ascii=False));return 0
     except (EngineError,OSError,ValueError,TypeError,KeyError,AttributeError,IndexError) as e:print(json.dumps({'status':'blocked','error':str(e)},ensure_ascii=False),file=sys.stderr);return 2
 if __name__=='__main__':raise SystemExit(main())
