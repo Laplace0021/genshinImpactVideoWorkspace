@@ -37,7 +37,7 @@ For a few frames before a long render:
 python studio/tools/engine.py sample-plan studio/engine/specs/s01-a01-e01/p01.json --scene scene01 --frames 20
 ```
 
-This returns a **sample-specific** fingerprint. Ask actual owner for preview approval for scene and frame count; prepare a separate receipt from `approval.template.json`. Do not copy synthetic or placeholder approval. Then:
+This returns a **sample-specific** fingerprint. Use an existing eligible standing preview grant if it explicitly allows samples, or obtain a separate owner receipt from approval.template.json. Do not copy synthetic or placeholder approval. Then:
 
 ```powershell
 python studio/tools/engine.py sample studio/engine/specs/s01-a01-e01/p01.json --scene scene01 --frames 20 --approval studio/engine/specs/s01-a01-e01/p01-sample-approval.json --run-id p01-sample-r01 --execute
@@ -46,7 +46,7 @@ python studio/tools/engine.py sample studio/engine/specs/s01-a01-e01/p01.json --
 The output is the first selected scene frames only, video-only/no mixed audio or transitions/whole-episode claim. Sample checks exact frame count and stream spec and preserves logs. Render only a sample actually fitting in the scene (max 120 frames). Measure real elapsed time and RAM use on your machine; do not promise throughput based on these synthetic tests. Start with one worker; choose at most four after benchmark. Distinguish AI subagents and render workers.
 
 ## 3. Render a chapter
-Copy `studio/engine/templates/approval.template.json` to a separate approval receipt only once the owner reviewed/authorized the exact `plan` fingerprint. Fill actual `owner_reference` (e.g. dated owner message or decision ID), `recorded_at`, `kind: chapter`, `scope: preview` or `final`. Preview and final are different approvals; never self-approve. Final requires Studio research/script gates approved at current revision, real reviewed sources and claim/production artifacts, chapter editorial review refs, and approved rights for all included assets. Changes to input bytes, scene spec, source config or manifest revision invalidate fingerprint. Replan when things change. A generated chapter remains `rendered_needs_review`, not published or fully editorial-QC'd.
+Copy `studio/engine/templates/approval.template.json` to a separate approval receipt only once the owner reviewed/authorized the exact `plan` fingerprint. Fill actual `owner_reference` (e.g. dated owner message or decision ID), `recorded_at`, `kind: chapter`, `scope: preview` or `final`. Preview and final are different approvals; never self-approve. Final requires Studio research/script gates approved at current revision, real reviewed sources and claim/production artifacts, chapter editorial review refs, and approved rights for all included assets. Changes to input bytes, scene spec, source config or manifest revision invalidate exact receipts. Replan when things change. A separate scoped standing preview grant can authorize eligible technical revisions without a new receipt; see PREVIEW_GRANTS.md. A generated chapter remains `rendered_needs_review`, not published or fully editorial-QC'd.
 
 ```powershell
 python studio/tools/engine.py render studio/engine/specs/s01-a01-e01/p01.json --approval studio/engine/specs/s01-a01-e01/p01-approval.json --run-id p01-r01 --workers 1 --execute
@@ -84,3 +84,6 @@ Approval scope `promotion`; outputs clean `vertical_master.mp4`, optional `verti
 
 ## 6. Chapter and episode manifest reference
 See `SCHEMA.md` and the JSON templates. Each spec should be versioned; never replace source or original prologue files. Keep command invocations simple in OpenCode/PowerShell; do not bypass command scanner. On failure check `failure.json` and per-command logs, fix the spec or source inventory with owner, create a **new** run ID. No auto cache reuse or deletion; manage storage explicitly with owner approval. There is no auto-publish or automatic synchronization to ChatGPT. Use existing Studio handoff and approval records to coordinate. Tests in `tests/test_engine.py` generate small synthetic media; recommended initial local smoke sample before a real 1080p full chapter.
+
+## Routine private chapter previews
+See [PREVIEW_GRANTS.md](PREVIEW_GRANTS.md). The standing grant uses the existing render command and never substitutes for final/promotion approvals.
