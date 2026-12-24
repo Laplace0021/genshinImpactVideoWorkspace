@@ -1,6 +1,6 @@
 # Manifest format (schema_version 1)
 
-All paths are relative to the workspace root, not to the manifest file. Paths cannot escape the workspace; output directories are new, no symlink components. IDs: `s01-a01-e01` and `p01`; scene/asset/run IDs are short letters, digits, `_` or `-`. Use source evidence IDs in scene claim lists. JSON template values are illustrative, not actual file names/sources/durations; replace before validation. `plan` checks and fingerprints inputs without creating output. `render` requires explicit `--execute` and separately recorded owner approval for exact fingerprint. `sample-plan`/`sample` create a sample-specific fingerprint scoped to selected scene and count.
+All paths are relative to the workspace root, not to the manifest file. Paths cannot escape the workspace; output directories are new, no symlink components. IDs: `s01-a01-e01` and `p01`; scene/asset/run IDs are short letters, digits, `_` or `-`. Use source evidence IDs in scene claim lists. JSON template values are illustrative, not actual file names/sources/durations; replace before validation. `plan` checks and fingerprints inputs without creating output. `render` requires explicit `--execute` and an exact owner receipt or eligible owner-authored standing chapter preview grant (see PREVIEW_GRANTS.md). `sample-plan`/`sample` create a sample-specific fingerprint scoped to selected scene and count.
 
 ## Common
 | Field | Meaning |
