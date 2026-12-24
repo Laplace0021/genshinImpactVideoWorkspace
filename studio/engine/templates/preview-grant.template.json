@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "grant_type": "chapter_preview_v1",
+  "approved": false,
+  "scope": "preview",
+  "kind": "chapter",
+  "episode_id": "s00-a00-e00",
+  "chapter_id": "p00",
+  "owner_reference": "",
+  "recorded_at": "",
+  "expires_at": "",
+  "canon_cutoff": "7.1",
+  "script_path": "",
+  "script_sha256": "",
+  "narration_sha256": "",
+  "narration_start_frame": 0,
+  "narration_gain_db": 0,
+  "duration_frames": 0,
+  "tail_frames": 0,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "max_workers": 1,
+  "allow_samples": false,
+  "authentic_visuals_only": true,
+  "narration_only": true,
+  "assets": [
+    {
+      "sha256": "",
+      "kind": "image",
+      "scope": "private_preview",
+      "review_status": "pending",
+      "source": "",
+      "rights_basis": "",
+      "review_reference": "",
+      "authentic_game_material": false,
+      "crop_allowed": false
+    }
+  ]
+}
