@@ -7,7 +7,8 @@
         "readOnly": false,
         "allowedPrefix": [
           "studio/engine/specs/",
-          "_work/studio-v3/"
+          "_work/studio-v3/",
+          "studio/episodes/"
         ],
         "blockedPrefix": [
           "studio/tools/",
@@ -49,6 +50,10 @@
           "**/*.env*",
           "**/*secrets*",
           "**/*.pem"
+        ],
+        "allowedExact": [
+          "studio/config/sources.json",
+          "studio/decisions.csv"
         ]
       }
     }
