@@ -1,0 +1,56 @@
+{
+  "$schema": "https://unpkg.com/opencode-swarm/opencode-swarm.schema.json",
+  "authority": {
+    "enabled": true,
+    "rules": {
+      "studio-engine-director": {
+        "readOnly": false,
+        "allowedPrefix": [
+          "studio/engine/specs/",
+          "_work/studio-v3/"
+        ],
+        "blockedPrefix": [
+          "studio/tools/",
+          "_work/scripts/",
+          "episodes/",
+          "references/",
+          ".opencode/",
+          "studio/engine/runs/"
+        ],
+        "blockedExact": [
+          "studio/engine/MASTERPLAN.md",
+          "studio/engine/specs/s01-a01-e01/p00.json"
+        ],
+        "blockedGlobs": [
+          "studio/engine/specs/s01-a01-e01/p00*",
+          "**/*narration.txt",
+          "**/*production_script*",
+          "**/*MASTERPLAN*",
+          "**/*.py",
+          "**/*.pyw",
+          "**/*.ps1",
+          "**/*.psm1",
+          "**/*.psd1",
+          "**/*.bat",
+          "**/*.cmd",
+          "**/*.sh",
+          "**/*.js",
+          "**/*.ts",
+          "**/*.exe",
+          "**/*.dll",
+          "**/*.wav",
+          "**/*.mp3",
+          "**/*.mp4",
+          "**/*.mkv",
+          "**/*.webm",
+          "**/*.flac",
+          "**/*.zip",
+          "**/*.ipynb",
+          "**/*.env*",
+          "**/*secrets*",
+          "**/*.pem"
+        ]
+      }
+    }
+  }
+}
