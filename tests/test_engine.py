@@ -1,7 +1,7 @@
 """Actual FFmpeg smoke test with original synthetic shapes/audio, never user media.
 Synthetic review records are test-only and do not confer any real approvals.
 """
-import importlib.util, json, math, pathlib, shutil, struct, subprocess, tempfile, unittest, wave
+import importlib.util, datetime as dt, json, math, pathlib, shutil, struct, subprocess, tempfile, unittest, wave
 R=pathlib.Path(__file__).resolve().parents[1];spec=importlib.util.spec_from_file_location('engine_cli',R/'studio/tools/engine.py');E=importlib.util.module_from_spec(spec);spec.loader.exec_module(E)
 try:from PIL import Image,ImageDraw;HAS_PIL=True
 except ImportError:HAS_PIL=False
@@ -60,4 +60,72 @@ class EngineTests(unittest.TestCase):
  def test_1080p_actual_scene_sample(self):
   self.chapter['video']={'width':1920,'height':1080,'fps':30,'preset':'ultrafast','crf':22}
   p,c=self.ctx();base=c['fingerprint'];E.with_sample(c,'sc1',6);self.assertNotEqual(c['fingerprint'],base);a=self.approval(c,'preview');vr=E.execute(self.root,p,c,a,'sample1080',1)['result']['sample'];self.assertEqual((vr['width'],vr['height'],vr['frames']),(1920,1080,6));self.assertIsNone(vr['audio_codec'])
+ def prepare_preview_grant(self):
+  # Test-only owner authorization fixture; never an actual permission claim.
+  self.chapter['scenes'][1]['end_frame']=60
+  self.chapter['scenes'][1]['source_start_seconds']=0
+  self.chapter['scenes'][1]['start_frame']=30
+  self.chapter['scenes'][0]['end_frame']=33
+  self.chapter['scenes'][0]['overlays'][0]['end_frame']=22
+  # One 30-frame video from start_frame=30; no placeholder cards.
+  self.chapter['scenes']=self.chapter['scenes'][:2]
+  self.chapter['audio_tracks']=[]
+  self.chapter['assets'].pop('music')
+  self.chapter['assets']['plate']['rights_status']='review_needed'
+  self.write('approved-narration.txt','Synthetic first caption. Synthetic second caption.')
+  now=dt.datetime.now(dt.timezone.utc)
+  g={'schema_version':1,'grant_type':'chapter_preview_v1','approved':True,'kind':'chapter','scope':'preview',
+     'episode_id':self.ep,'chapter_id':'p01','owner_reference':'synthetic owner fixture only',
+     'recorded_at':(now-dt.timedelta(minutes=1)).isoformat(),'expires_at':(now+dt.timedelta(days=1)).isoformat(),
+     'canon_cutoff':'7.1','duration_frames':60,'tail_frames':6,'narration_start_frame':0,'narration_gain_db':0,
+     'video':self.video,'max_workers':1,'allow_samples':False,'authentic_visuals_only':True,'narration_only':True,
+     'script_path':'approved-narration.txt','script_sha256':E.hash_file(self.root/'approved-narration.txt'),
+     'narration_sha256':E.hash_file(self.root/'narr.wav'),'assets':[]}
+  for aid,a in self.chapter['assets'].items():
+   if aid=='voice':continue
+   g['assets'].append({'sha256':E.hash_file(self.root/a['path']),'kind':a['kind'],'scope':'private_preview',
+      'review_status':'eligible','source':'synthetic test data','rights_basis':'synthetic test only',
+      'review_reference':'fixture only','authentic_game_material':True,'crop_allowed':True})
+  gp=self.j(f'studio/engine/specs/{self.ep}/p01-owner-preview-grant.local.json',g)
+  return gp,g
+ def test_standing_preview_grant_render_and_replan(self):
+  gp,g=self.prepare_preview_grant();p,c=self.ctx();first=c['fingerprint']
+  before=E.hash_file(gp);voice=E.hash_file(self.root/'narr.wav')
+  run=E.execute(self.root,p,c,gp,'grant_preview',1)
+  self.assertEqual(run['scope'],'preview');self.assertEqual(run['result']['master']['frames'],60)
+  rd=self.root/run['run_directory'];self.assertEqual((rd/'grant.snapshot.json').read_bytes(),gp.read_bytes())
+  self.assertEqual(json.loads((rd/'approval.snapshot.json').read_text())['fingerprint'],first)
+  self.assertEqual(E.hash_file(gp),before);self.assertEqual(E.hash_file(self.root/'narr.wav'),voice)
+  self.chapter['revision']=2;self.chapter['scenes'][0]['motion']['zoom_end']=1.2
+  self.studio['revision']=2;self.epfile.write_text(json.dumps(self.studio))
+  p,c=self.ctx();self.assertNotEqual(c['fingerprint'],first)
+  self.assertEqual(E.approval_check(self.root,c,gp)['fingerprint'],c['fingerprint'])
+  final=self.approval(c,'final','final.json')
+  with self.assertRaisesRegex(E.EngineError,'rights block'):E.approval_check(self.root,c,final)
+ def test_standing_preview_grant_rejects_scope_drift(self):
+  gp,g=self.prepare_preview_grant();p,c=self.ctx()
+  with self.assertRaisesRegex(E.EngineError,'worker limit'):E.approval_check(self.root,c,gp,2)
+  E.with_sample(c,'sc1',6)
+  with self.assertRaisesRegex(E.EngineError,'separate samples'):E.approval_check(self.root,c,gp)
+  p,c=self.ctx()
+  wrong=self.j('untrusted-grant.json',g)
+  with self.assertRaisesRegex(E.EngineError,'designated'):E.approval_check(self.root,c,wrong)
+  self.chapter['captions'][0]['text']='Altered words.';p,c=self.ctx()
+  with self.assertRaisesRegex(E.EngineError,'Caption wording'):E.approval_check(self.root,c,gp)
+  self.chapter['captions'][0]['text']='Synthetic first caption.';self.chapter['assets']['plate']['scope']='reference_only';p,c=self.ctx()
+  with self.assertRaisesRegex(E.EngineError,'Reference-only'):E.approval_check(self.root,c,gp)
+  self.chapter['assets']['plate'].pop('scope');self.chapter['assets']['plate']['reconstruction']=True;p,c=self.ctx()
+  with self.assertRaisesRegex(E.EngineError,'reconstruction'):E.approval_check(self.root,c,gp)
+  self.chapter['assets']['plate']['reconstruction']=False;p,c=self.ctx()
+  self.write('approved-narration.txt','Changed approved script.')
+  with self.assertRaisesRegex(E.EngineError,'script SHA'):E.approval_check(self.root,c,gp)
+  self.write('approved-narration.txt','Synthetic first caption. Synthetic second caption.')
+  g['approved']=False;gp.write_text(json.dumps(g))
+  with self.assertRaisesRegex(E.EngineError,'inactive'):E.approval_check(self.root,c,gp)
+  g['approved']=True;g['assets'][0]['review_status']='pending';gp.write_text(json.dumps(g))
+  with self.assertRaisesRegex(E.EngineError,'eligible'):E.approval_check(self.root,c,gp)
+  g['assets'][0]['review_status']='eligible';g['assets'].pop(0);gp.write_text(json.dumps(g))
+  with self.assertRaisesRegex(E.EngineError,'allowlist'):E.approval_check(self.root,c,gp)
+  g['expires_at']=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(seconds=1)).isoformat();gp.write_text(json.dumps(g))
+  with self.assertRaisesRegex(E.EngineError,'expired'):E.approval_check(self.root,c,gp)
 if __name__=='__main__':unittest.main()
